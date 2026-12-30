@@ -13,3 +13,17 @@ class Test(unittest.TestCase):
         self.assertEqual(list(compare([(1,'悠 然','Ａ')],[(1,'悠  然','a')])),[])
     def test_cells(self):
         self.assertEqual(clean('=SUM()'),"'=SUM()")
+    def test_candidates(self):
+        a=[(1,'Salt','H'),(2,'Salt','Z')]
+        b=[(1,'Salt','L'),(2,'salt','Z'),(3,'SALT','K')]
+        self.assertEqual(list(compare(a,b,True)),[('ambiguous',1,'Salt','H','',''),
+            ('candidate','','Salt','',1,'L'),('candidate','','SALT','',3,'K')])
+        self.assertEqual(len(list(compare(a,b))),1)
+    def test_duplicate_candidates_once(self):
+        rows=list(compare([(i,'Salt','H') for i in range(100)],[(i,'Salt','L') for i in range(50)],True))
+        self.assertEqual(len(rows),150)
+        self.assertTrue(all(row[0]=='candidate' and row[1]=='' for row in rows[100:]))
+    def test_practice(self):
+        rows=list(compare(read('practice/before.csv'),read('practice/after.csv'),True))
+        self.assertEqual([r[0] for r in rows],['missing','missing','artist-change','missing','ambiguous','candidate','candidate'])
+        self.assertEqual([r[4] for r in rows[-2:]],[5,7])

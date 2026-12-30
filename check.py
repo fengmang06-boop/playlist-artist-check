@@ -26,7 +26,7 @@ def read(path):
                 raise ValueError(f'Check track {i} in {path}')
             yield i,r[a].strip(),r[b].strip()
 
-def compare(before,after):
+def compare(before,after,show_candidates=False):
     remaining=defaultdict(deque)
     for item in after:
         remaining[key(item[1]),key(item[2])].append(item)
@@ -48,6 +48,10 @@ def compare(before,after):
         else:
             for a in items:
                 yield ('ambiguous' if others else 'missing',*a,'','')
+            if show_candidates:
+                # One row per unused target, never a guessed source/target pair.
+                for position, spelling, artist in sorted(others):
+                    yield ('candidate','',spelling,'',position,artist)
 
 def clean(v):
     return "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','＝','＋','－','＠')) else v
@@ -56,11 +60,13 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('before')
     parser.add_argument('after')
+    parser.add_argument('--show-candidates',action='store_true',
+                        help='List unassigned target artists and positions under ambiguous titles')
     args=parser.parse_args()
     out=csv.writer(sys.stdout,lineterminator='\n')
     out.writerow(['flag','source_position','title','source_artist','target_position','target_artist'])
     try:
-        for row in compare(read(args.before),read(args.after)):
+        for row in compare(read(args.before),read(args.after),args.show_candidates):
             out.writerow(list(map(clean,row)))
     except (OSError,csv.Error,ValueError) as e:
         parser.error(str(e))
