@@ -44,6 +44,16 @@ Expect `reversed,6,6,6,1`. Six slots differ and the first difference is at posit
 
 Our [free browser order checker](https://setsieve.comet-mink-8698.chatgpt.site/playlist-order?utm_source=github) also handles partial overlap, distinguishes repeated titles using extra metadata and exports a rebuild file. Keep the original until you have compared a fresh export of the rebuilt playlist. Neither tool changes your account or recovers original dates added.
 
+## Read a two-playlist report
+
+These two CSVs come from the [interactive batch example](https://setsieve.comet-mink-8698.chatgpt.site/playlist-order?utm_source=github). Both playlists use fictional metadata. No login or checkout is needed.
+
+1. Open [Index.csv](practice/Index.csv). Lantern Run is reversed. Signal Hill has two changed slots out of four.
+2. Open [Order.csv](practice/Order.csv) and filter the file column to 002-Signal Hill. Original positions 2 and 3 now appear at 3 and 2. Positions 1 and 4 stayed put.
+3. Choose **Preview a two-playlist report** in the browser, then **Download example ZIP**. Compare the Rebuild files with the original positions. Identical copies are interchangeable. A partial report covers only comparable tracks.
+
+Free browser users can export the same report for one pair of up to 50 tracks per side. The optional US$4.99 offline edition handles a batch of up to 200 pairs, 50,000 tracks per file and 100,000 rows in total. The CLI here checks one pair independently and does not generate the batch archive.
+
 ## Use your own exports
 
 Save each playlist as UTF-8 CSV with title and artist headers. Commas, semicolons, tabs and pipes work. Pass original first. The report goes to standard output.
