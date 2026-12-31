@@ -2,6 +2,16 @@
 
 A small, offline Python utility for a frustrating transfer error. A track keeps its title but the artist changes. Compare two text exports without a streaming login, API key or dependencies.
 
+## Moving a large library to TIDAL?
+
+A count alone can hide substitutions. Keep your source account until you have checked a few playlists. Pick one with live versions, duplicate tracks and a non-English title. Export the same playlist on each service with a title and artist column. Read the flagged rows and listen to uncertain matches. This tool checks text only.
+
+For hundreds of playlists, give each pair a shared base name like `Drive - before.csv` and `Drive - after.csv`. Use the [free SetSieve batch planner](https://setsieve.comet-mink-8698.chatgpt.site/tidal-transfer-check?utm_source=github#planner) to check format and file sizes locally, or replay the fictional example without any files. We maintain both tools.
+
+* 900 lists × 300 songs × 2 sides = 540,000 rows. At 30 KB per file, a batch holds 166 pairs under the 100,000-row limit. Five full batches and one of 70 cover the example.
+* The optional US$4.99 desktop edition also limits each batch to 200 pairs and 25 MB, with 8 MB and 50,000 rows per file. The free plan CSV groups file names for manual selection. Keep it private.
+* Try one pair up to 50 rows per side in the free browser checker. This Python utility works independently. Neither tool moves songs between accounts or verifies audio.
+
 ## Run the example
 
 Download this repository, extract it, then open a terminal in the folder. Use Python 3.10 or later.
