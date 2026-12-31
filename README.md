@@ -4,7 +4,22 @@ A small, offline Python utility for a frustrating transfer error. A track keeps 
 
 ## Check four tracks before importing your own CSVs
 
-Open [our free SetSieve browser trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github) and choose **Add playlists → Mixed CSV practice**. Extract the ZIP. You can also use [mixed-before.csv](practice/mixed-before.csv) and [mixed-after.csv](practice/mixed-after.csv) from this repository. Both pairs contain the same fictional records. Keep the files as downloaded. A spreadsheet can drop leading zeros.
+Four songs can arrive with the right artists and still play in reverse. Try [mixed-before.csv](practice/mixed-before.csv) and [mixed-after.csv](practice/mixed-after.csv) from this repository. Keep the files as downloaded. A spreadsheet can drop leading zeros.
+
+### Check locally with Python
+
+Download and extract this repository, open a terminal in the extracted folder and run both commands with Python 3.10 or later.
+
+```sh
+python check.py practice/mixed-before.csv practice/mixed-after.csv
+python check.py practice/mixed-before.csv practice/mixed-after.csv --order
+```
+
+The first command prints only the header and exits successfully. Every title and artist pair has a match, including both copies of `0007`. The second prints a header and `reversed,4,4,4,1`. Each file contains four tracks. All four slots differ, starting at position 1.
+
+### Verify a rebuilt list in the browser
+
+Open [our free SetSieve browser trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github) and choose **Add playlists → Mixed CSV practice**. Extract the ZIP or use the same two repository files. Both pairs contain the same fictional records.
 
 1. Choose **before** under **Original files** and **after** under **Destination files**. Leave both **Restore** boxes off. Click **Compare chosen files**. Expect four tracks per side and zero open decisions. Look for **Reversed order** alongside **4/4**. All four positions changed.
 2. Choose **Export ZIP** and extract it. Compare the two position columns in `Order.csv` with the table below. The two copies of `0007` are interchangeable. The report pairs them in encounter order.
@@ -21,7 +36,7 @@ Open [our free SetSieve browser trial](https://setsieve.comet-mink-8698.chatgpt.
 
 **Using your own files?** Save your session first. A successful import replaces it. Use one delimiter per file and clear title and artist headers. Only enable Restore for a side made entirely of unedited SetSieve 1.1.1 Retry or Rebuild CSVs. For 1.1 exports, start again from the original lists in the current version. Lost zeros cannot be inferred.
 
-The Python CLI below can misread doubled quotes next to a line break and report `Check track 2` on this exercise. Use the browser for this pair. Both SetSieve editions process files locally, compare metadata only and cannot change your account or identify audio. The trial covers one pair of up to 50 tracks per side. The optional US$4.99 one-time offline edition handles up to 200 pairs, 100,000 rows and 25 MB per batch, with 50,000 rows and 8 MB per file.
+The CLI compares title and artist in two ordinary exports. It ignores timing, album and ISRC, and has no Restore or Rebuild feature. Use SetSieve to check additional metadata and export a rebuilt list. Both tools process files locally and cannot change your account or identify audio. The trial covers one pair of up to 50 tracks per side. The optional US$4.99 one-time offline edition handles up to 200 pairs, 100,000 rows and 25 MB per batch, with 50,000 rows and 8 MB per file.
 
 ## Moving a large library to TIDAL?
 
@@ -87,13 +102,17 @@ Free browser users can export the same report for one pair of up to 50 tracks pe
 
 ## Use your own exports
 
-Save each playlist as UTF-8 CSV with title and artist headers. Commas, semicolons, tabs and pipes work. Pass original first. The report goes to standard output.
+For the CLI, pass the original first. Use two nonempty UTF-8 files with an optional BOM. Each file may use a different separator. Choose one of comma, semicolon, tab or pipe per file.
+
+* Start with one header line. Use distinct, nonempty column names. Remove any `sep=` line. Use exactly one title column (`title`, `track name`, `name`, `song name`) and one artist column (`artist`, `artists`, `artist name(s)`, `artist name`).
+* Keep the same number of fields in each record. Wrap fields containing separators, double quotes or line breaks in double quotes. Double each internal quote. Blank lines outside records are skipped. CRLF and CR line endings become LF. Outer whitespace is trimmed.
+* On an input error the CLI exits with code 2, explains which side failed on standard error and writes no report to standard output. Fix the export and retry. Save to a **new** path each time. Shell redirection can erase an existing file even when the command fails.
 
 ```sh
-python check.py original.csv transferred.csv > review.csv
+python check.py original.csv transferred.csv > new-review.csv
 ```
 
-The check reserves exact title and artist pairs across the whole list, one occurrence at a time. Unicode normalization, case folding and whitespace normalization run before comparison. A unique leftover title on each side produces an artist-change flag. Multiple candidates are marked ambiguous, never guessed. No matching title produces a missing flag.
+The default check reserves matching title and artist pairs across the whole list, one occurrence at a time. It normalizes Unicode, case and whitespace, so a line break can match a space. A unique leftover title on each side produces an artist-change flag. Multiple candidates are marked ambiguous. No matching title produces a missing flag. Destination-only additions are outside this report. Use `--order` separately to check counts and exact text after trimming and line-ending conversion.
 
 Check flags by listening before making changes. Artist credit order or punctuation can produce false positives. This check does not compare recordings or find wrong editions by the same artist. Keep personal exports out of public issues.
 
