@@ -2,6 +2,27 @@
 
 A small, offline Python utility for a frustrating transfer error. A track keeps its title but the artist changes. Compare two text exports without a streaming login, API key or dependencies.
 
+## Check four tracks before importing your own CSVs
+
+Open [our free SetSieve browser trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github) and choose **Add playlists → Mixed CSV practice**. Extract the ZIP. You can also use [mixed-before.csv](practice/mixed-before.csv) and [mixed-after.csv](practice/mixed-after.csv) from this repository. Both pairs contain the same fictional records. Keep the files as downloaded. A spreadsheet can drop leading zeros.
+
+1. Choose **before** under **Original files** and **after** under **Destination files**. Leave both **Restore** boxes off. Click **Compare chosen files**. Expect four tracks per side and zero open decisions. Look for **Reversed order** alongside **4/4**. All four positions changed.
+2. Choose **Export ZIP** and extract it. Compare the two position columns in `Order.csv` with the table below. The two copies of `0007` are interchangeable. The report pairs them in encounter order.
+3. Choose **Add playlists** again. Keep the original **before** on the left. On the right, select the CSV inside **Rebuild** and **then** tick **Restore 1.1.1 export prefixes** on the right only. Compare again. Look for **Relative order preserved** and **4/4** together. The fraction alone counts comparable tracks.
+
+| Original position | Title | Artist | Destination position | Rebuilt position |
+| --- | --- | --- | --- | --- |
+| 1 | `0007` | A; B | 2 | 1 |
+| 2 | `One; "Hi"`<br>`Two` | 北岸 | 3 | 2 |
+| 3 | `0007` | A; B | 4 | 3 |
+| 4 | `'003` | Band | 1 | 4 |
+
+**Checking by hand?** Read the original as UTF-8 with a BOM and semicolon separators. The destination uses commas, artist first and milliseconds. The line break before `Two` belongs to one title. Count records, not lines. In the raw Rebuild file, `'0007` and `''003` include one protective apostrophe each. Restore removes that extra prefix, leaving the real apostrophe in `'003`.
+
+**Using your own files?** Save your session first. A successful import replaces it. Use one delimiter per file and clear title and artist headers. Only enable Restore for a side made entirely of unedited SetSieve 1.1.1 Retry or Rebuild CSVs. For 1.1 exports, start again from the original lists in the current version. Lost zeros cannot be inferred.
+
+The Python CLI below can misread doubled quotes next to a line break and report `Check track 2` on this exercise. Use the browser for this pair. Both SetSieve editions process files locally, compare metadata only and cannot change your account or identify audio. The trial covers one pair of up to 50 tracks per side. The optional US$4.99 one-time offline edition handles up to 200 pairs, 100,000 rows and 25 MB per batch, with 50,000 rows and 8 MB per file.
+
 ## Moving a large library to TIDAL?
 
 A count alone can hide substitutions. Keep your source account until you have checked a few playlists. Pick one with live versions, duplicate tracks and a non-English title. Export the same playlist on each service with a title and artist column. Read the flagged rows and listen to uncertain matches. This tool checks text only.
