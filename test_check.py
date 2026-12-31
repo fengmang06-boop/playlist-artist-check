@@ -1,5 +1,5 @@
 import unittest
-from check import compare,read,clean
+from check import compare,read,clean,order_report
 class Test(unittest.TestCase):
     def test_fixture(self):
         self.assertEqual(list(compare(read('before.csv'),read('after.csv'))),[('artist-change',1,'Quiet Harbor','Nora Vale',2,'Loft Trio'),('missing',3,'Brass Kite','Outer Steps','','')])
@@ -27,3 +27,18 @@ class Test(unittest.TestCase):
         rows=list(compare(read('practice/before.csv'),read('practice/after.csv'),True))
         self.assertEqual([r[0] for r in rows],['missing','missing','artist-change','missing','ambiguous','candidate','candidate'])
         self.assertEqual([r[4] for r in rows[-2:]],[5,7])
+
+    def test_demo_order(self):
+        self.assertEqual(order_report(read('practice/order-before.csv'),read('practice/order-after.csv')),('reversed',6,6,6,1))
+    def test_identical_duplicates(self):
+        def seq(s):
+            return [(i,c,'artist') for i,c in enumerate(s)]
+        self.assertEqual(order_report(seq('AABC'),seq('BAAC')),('reordered',4,4,2,1))
+        self.assertEqual(order_report(seq('ABBA'),seq('ABBA')),('aligned',4,4,0,''))
+        self.assertEqual(order_report(seq('AB'),seq('AC'))[0],'different_entries')
+        self.assertEqual(order_report(seq('A'),seq('A'))[0],'insufficient')
+    def test_ambiguous_headers(self):
+        from unittest.mock import mock_open,patch
+        with patch('builtins.open',mock_open(read_data='title,track name,artist\nA,B,C\n')):
+            with self.assertRaises(ValueError):
+                list(read('demo.csv'))

@@ -15,6 +15,8 @@ def read(path):
         reader=csv.DictReader(f,dialect=csv.Sniffer().sniff(line,delimiters=',;\t|'))
         fields={key(x):x for x in reader.fieldnames or []}
         def field(options):
+            if sum(key(n) in options for n in reader.fieldnames or [])>1:
+                raise ValueError('Ambiguous '+options[0]+' headers')
             for n in options:
                 if n in fields:
                     return fields[n]
@@ -53,6 +55,19 @@ def compare(before,after,show_candidates=False):
                 for position, spelling, artist in sorted(others):
                     yield ('candidate','',spelling,'',position,artist)
 
+def order_report(before,after):
+    # Report only positions. Never infer a recording ID from a title.
+    from collections import Counter
+    a=[(title,artist) for _,title,artist in before]
+    b=[(title,artist) for _,title,artist in after]
+    if Counter(a)!=Counter(b):
+        return 'different_entries',len(a),len(b),'',''
+    if len(a)<2:
+        return 'insufficient',len(a),len(b),'',''
+    changed=[i for i,(old,new) in enumerate(zip(a,b),1) if old!=new]
+    status='aligned' if not changed else 'reversed' if a[::-1]==b else 'reordered'
+    return status,len(a),len(b),len(changed),changed[0] if changed else ''
+
 def clean(v):
     return "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','＝','＋','－','＠')) else v
 
@@ -62,7 +77,19 @@ if __name__=='__main__':
     parser.add_argument('after')
     parser.add_argument('--show-candidates',action='store_true',
                         help='List unassigned target artists and positions under ambiguous titles')
+    parser.add_argument('--order',action='store_true',help='Compare exact title and artist order when counts agree')
     args=parser.parse_args()
+    if args.order and args.show_candidates:
+        parser.error('Run order and artist checks separately')
+    if args.order:
+        try:
+            result=order_report(read(args.before),read(args.after))
+        except (OSError,csv.Error,ValueError) as e:
+            parser.error(str(e))
+        report=csv.writer(sys.stdout,lineterminator='\n')
+        report.writerow(['status','before','after','different_slots','first_difference'])
+        report.writerow(result)
+        sys.exit(0)
     out=csv.writer(sys.stdout,lineterminator='\n')
     out.writerow(['flag','source_position','title','source_artist','target_position','target_artist'])
     try:

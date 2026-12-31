@@ -32,6 +32,18 @@ The optional flag lists each unused candidate once after the ambiguous rows. Bla
 
 To compare the same files in a browser, open the [free SetSieve trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github) and import the two practice files. It flags the live and remastered titles for review. The unresolved Third Bell appears as one missing entry and two extras. Neither tool writes to your music account.
 
+## Did the transfer reverse your playlist?
+
+Use stored playlist order for both exports. Six fictional entries, including a repeated track, are provided. The artist check finds no substitutions. Run the order check separately.
+
+```sh
+python check.py practice/order-before.csv practice/order-after.csv --order
+```
+
+Expect `reversed,6,6,6,1`. Six slots differ and the first difference is at position 1. Swapping identical copies cannot be observed. The CLI compares exact title and artist text after trimming. It ignores album, edition and duration. If the entries or counts differ, it reports `different_entries` and leaves position counts blank. Check your app's sort setting before making changes.
+
+Our [free browser order checker](https://setsieve.comet-mink-8698.chatgpt.site/playlist-order?utm_source=github) also handles partial overlap, distinguishes repeated titles using extra metadata and exports a rebuild file. Keep the original until you have compared a fresh export of the rebuilt playlist. Neither tool changes your account or recovers original dates added.
+
 ## Use your own exports
 
 Save each playlist as UTF-8 CSV with title and artist headers. Commas, semicolons, tabs and pipes work. Pass original first. The report goes to standard output.
