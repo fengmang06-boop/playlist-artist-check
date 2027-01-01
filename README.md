@@ -76,7 +76,22 @@ python check.py practice/before.csv practice/after.csv --show-candidates
 
 The optional flag lists each unused candidate once after the ambiguous rows. Blank source positions on candidate rows mean no match was chosen. Keep the original playlist and try any corrections on a copy. If a particular substitution is welcome in one playlist and unwanted in another, review those lists separately.
 
-To compare the same files in a browser, open the [free SetSieve trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github) and import the two practice files. It flags the live and remastered titles for review. The unresolved Third Bell appears as one missing entry and two extras. Neither tool writes to your music account.
+### Five retries or seven tracks?
+
+Try this for free in the [SetSieve browser trial](https://setsieve.comet-mink-8698.chatgpt.site/demo?utm_source=github). Save any existing session first. Choose **Add playlists**, select [practice/before.csv](practice/before.csv) as Original and [practice/after.csv](practice/after.csv) as Destination, leave Restore off and compare. The browser flags both version changes. For this fictional exercise, aim to reproduce the original list.
+
+| Action | Check in Index.csv | What the ZIP contains |
+| --- | --- | --- |
+| Choose **Retry original** for Silver Grove only, then **Export ZIP**. | `retry=1`, `open=6`, `rebuild_ready=no` | Retry contains Silver Grove by Hill Quartet. Six decisions remain, so there is no Rebuild file yet. |
+| Choose **Retry original** for the four remaining original tracks and **Exclude extra** for both extra Third Bell entries. Export again. | `retry=5`, `open=0`, `rebuild_ready=yes` | Retry contains just the five selected tracks. Rebuild contains all seven in source order, with Folding Map at positions 4 and 5. |
+
+Use Retry to look up replacements **or** Rebuild to start a new test playlist. Combining them would duplicate songs. Check the actual Rebuild rows against the original. In this example, `Order.csv` compares the two initial exports and has only one comparable track. Zero reported differences cannot confirm the final order.
+
+### When does the offline edition save time?
+
+**Stay free** for one pair up to 50 tracks per side, including both exports above. You can run another pair separately. **US$4.99 once** adds offline batch review. We tested two copies of this pair named Blue and Green. One Silver Grove decision put a retry in each list. Selecting the ambiguous Cedar Bench entry in Blue raised its retry count to two while Green stayed at one. Each list gets its own files. Check the occurrence count before applying a shared choice. Run lists separately if you want different decisions for the same mismatch.
+
+Both editions need text exports. Neither can listen to a recording, transfer a song or edit your music account.
 
 ## Did the transfer reverse your playlist?
 
